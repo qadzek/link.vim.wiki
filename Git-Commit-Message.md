@@ -1,1 +1,56 @@
-...
+Add a file `.vim/ftplugin/gitcommit.vim` reading
+
+```vim
+if !empty(findfile('ftplugin/markdown/vim-md-link.vim', &rtp))
+    runtime ftplugin/markdown/vim-md-link.vim
+endif
+
+if exists(':MdLinkConvertAll') != 2 | finish | endif
+
+let b:md_link_heading = 'Links:'
+
+command! -buffer -range=% -bar TagLinks silent keeppatterns <line1>,<line2>substitute#\v%(\[[^\]]+\]\(\s*)@<!\zs<https?://(%([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})#[\1](\0)#giep
+command! -buffer -range=% LinkConvertRange
+            \ <line1>,<line2>TagLinks |
+            \ <line1>,<line2>call mdlink#ConvertRange() |
+            \ call PutLinksBeforeComments()
+" autocmd vimrcFileTypeGitcommit BufWrite <buffer> %LinkConvertRange
+
+" needs to be :sourced only once per session.
+silent! function PutLinksBeforeComments()
+    mark `
+    normal! gg
+    let hash_start = search('^#', 'nW')
+    if hash_start == 0 || getline(hash_start) ==? '## Links'
+        return
+    endif
+
+    let links_start = search('^## Links$', 'nW')
+    if links_start == 0
+        return
+    endif
+
+    let move_start = links_start
+    call append(line('$'), '')
+    let move_end = line('$')
+
+    keepjumps execute move_start . ',' . move_end . 'move ' . (hash_start - 1)
+    normal! g``
+
+    let l:last_non_blank_line = prevnonblank(line('$'))
+    if l:last_non_blank_line < line('$')
+        execute (l:last_non_blank_line + 1) . ',$delete'
+    endif
+endfunction
+
+if exists(':Alias') != 2 || exists('b:gitcommit_aliases')
+    finish
+endif
+let b:gitcommit_aliases = 1
+
+Alias -buffer -range lcr LinkConvertRange
+Alias -buffer        lo  MdLinkOpen
+Alias -buffer        lp  MdLinkPeek
+Alias -buffer        lj  MdLinkJump
+Alias -buffer        ldu MdLinkDeleteUnneededRefs
+```
