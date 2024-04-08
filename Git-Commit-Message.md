@@ -1,4 +1,5 @@
-Add a file `.vim/ftplugin/gitcommit.vim` reading
+To move all the URLs in the body text to the end of it, after a 'Links:' header, 
+add a file `.vim/ftplugin/gitcommit.vim` reading
 
 ```vim
 if !empty(findfile('ftplugin/markdown/vim-md-link.vim', &rtp))
@@ -21,11 +22,12 @@ silent! function PutLinksBeforeComments()
     mark `
     normal! gg
     let hash_start = search('^#', 'nW')
-    if hash_start == 0 || getline(hash_start) ==? '## Links'
+    if hash_start == 0 ||
+                \ getline(hash_start) ==? '\V' . escape(b:md_link_heading, '\')
         return
     endif
 
-    let links_start = search('^## Links$', 'nW')
+    let links_start = search('\V' . escape(b:md_link_heading, '\'), 'nW')
     if links_start == 0
         return
     endif
