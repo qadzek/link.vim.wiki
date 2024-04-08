@@ -14,7 +14,7 @@ command! -buffer -range=% LinkConvertRange
             \ <line1>,<line2>TagLinks |
             \ <line1>,<line2>call mdlink#ConvertRange() |
             \ call PutLinksBeforeComments()
-" autocmd vimrcFileTypeGitcommit BufWrite <buffer> %LinkConvertRange
+" autocmd BufWrite <buffer> 1,/^#/LinkConvertRange
 
 " needs to be :sourced only once per session.
 silent! function PutLinksBeforeComments()
