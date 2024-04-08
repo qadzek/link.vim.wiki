@@ -1,4 +1,5 @@
-Add a file `.vim/ftplugin/mail.vim` reading
+To move all the URLs in the body text to the end of it, after a 'Links:' header, 
+add a file `.vim/ftplugin/mail.vim` reading
 
 ```vim
 if !empty(findfile('ftplugin/markdown/vim-md-link.vim', &rtp))
@@ -24,7 +25,7 @@ silent! function MoveSignatureToEnd()
     let dash_start = search('^-- ', 'nW')
     if dash_start == 0 | return | endif
     " Find the line number of the line reading ## Links
-    let links_start = search('^## Links$', 'nW')
+    let links_start = search('\V' . escape(b:md_link_heading, '\'), 'nW')
     if links_start == 0 | return | endif
 
     " Calculate the range of lines to move
