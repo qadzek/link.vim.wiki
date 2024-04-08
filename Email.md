@@ -13,7 +13,7 @@ command! -buffer -range=% -bar TagLinks silent keeppatterns <line1>,<line2>subst
 command! -buffer -range=% LinkConvertRange
             \ <line1>,<line2>TagLinks |
             \ <line1>,<line2>call mdlink#ConvertRange() |
-            \ call PutLinksBeforeComments()
+            \ call MoveSignatureToEnd()
 autocmd vimrcFileTypeMail BufWrite <buffer> %LinkConvertRange
 
 " needs to be :sourced only once per session.
