@@ -10,11 +10,7 @@ if exists(':MdLinkConvertAll') != 2 | finish | endif
 let b:md_link_heading = 'Links:'
 
 command! -buffer -range=% -bar TagLinks silent keeppatterns <line1>,<line2>substitute#\v%(\[[^\]]+\]\(\s*)@<!\zs<https?://(%([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})\S+#[\1](\0)#giep
-command! -buffer -range=% LinkConvertRange
-            \ <line1>,<line2>TagLinks |
-            \ <line1>,<line2>call mdlink#ConvertRange() |
-            \ call MoveSignatureToEnd()
-autocmd vimrcFileTypeMail BufWrite <buffer> %LinkConvertRange
+autocmd BufWrite <buffer> /^\s*$/,/^-- $/TagLinks|call mdlink#ConvertAllLinks()|call MoveSignatureToEnd()
 
 " needs to be :sourced only once per session.
 silent! function MoveSignatureToEnd()
