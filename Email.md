@@ -14,7 +14,7 @@ let s:body_range = '1/^\s*$/,/^-- $\|^' .'\V'.escape(b:md_link_heading,'\').'\m'
 command! -buffer -range=% -bar TagLinks silent keepjumps keeppatterns <line1>,<line2>substitute#\v%(\[[^\]]+\]\(\s*)@<!\zs<https?://(%([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})\S+#[\1](\0)#giep
 autocmd BufWrite <buffer>
             \ exe s:body_range . 'TagLinks'|
-            \ exe s:body_range . 'call mdlink#ConvertRange()'|
+            \ exe s:body_range . 'MdLinkConvertRange'|
             \ call MoveSignatureToEnd()
 
 " needs to be :sourced only once per session.
