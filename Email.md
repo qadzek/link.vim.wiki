@@ -12,7 +12,7 @@ let b:md_link_heading = 'Links:'
 let s:body_range = '1/^\s*$/,/^-- $\|^' .'\V'.escape(b:md_link_heading,'\').'\m' . '$/-1'
 
 command! -buffer -range=% -bar TagLinks silent keepjumps keeppatterns <line1>,<line2>substitute#\v%(\[[^\]]+\]\(\s*)@<!\zs<https?://(%([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})\S+#[\1](\0)#giep
-autocmd vimrcFileTypeMail BufWrite <buffer>
+autocmd BufWrite <buffer>
             \ exe s:body_range . 'TagLinks'|
             \ exe s:body_range . 'call mdlink#ConvertRange()'|
             \ call MoveSignatureToEnd()
@@ -39,28 +39,16 @@ silent! function! MoveSignatureToEnd()
         return
     endif
 
-    " Calculate the range of lines to move
-    let move_start = dash_start
-    let move_end = links_start - 1
-
-    " Check if the signature block is before the links section and if there are lines to move
-    if move_start < move_end && dash_start < links_start
-        " Insert a new line at the end of the file to ensure space for moving
-        " the signature block
+    if dash_start < links_start
+        " Move the links block before the signature block
         keepjumps call append(line('$'), '')
-        " Move the signature block to the end of the file
-        keepjumps execute move_start . ',' . move_end . 'move $'
-        " Find the last non-blank line starting from the end of the file
-        let last_non_blank_line = prevnonblank(line('$'))
-        " Delete any trailing blank lines after the signature block
-        if last_non_blank_line < line('$')
-            keepjumps execute (last_non_blank_line + 1) . ',$delete _'
-        endif
+        keepjumps execute links_start . ',' . line('$') . 'move ' . (dash_start - 1)
     endif
 
     " Restore the cursor position after the operations
     call setpos('.', save_cursor)
 endfunction
+
 
 if exists(':Alias') != 2 || exists('b:mail_aliases')
     finish
