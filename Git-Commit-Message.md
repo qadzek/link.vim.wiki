@@ -13,7 +13,7 @@ let b:md_link_heading = 'Links:'
 command! -buffer -range=% -bar TagLinks silent keepjumps keeppatterns <line1>,<line2>substitute#\v%(\[[^\]]+\]\(\s*)@<!\zs<https?://(%([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})\S+#[\1](\0)#giep
 command! -buffer -range=% LinkConvertRange
             \ <line1>,<line2>TagLinks |
-            \ <line1>,<line2>call mdlink#ConvertRange() |
+            \ exe '<line1>,<line2>MdLinkConvertRange' |
             \ call PutLinksBeforeComments()
 " autocmd BufWrite <buffer> 1,/^#/LinkConvertRange
 
@@ -41,7 +41,7 @@ silent! function PutLinksBeforeComments()
     let move_start = links_start
     let move_end = line('$')
 
-    if dash_start < links_start
+    if hash_start < links_start
         keepjumps call append(line('$'), '')
         keepjumps execute links_start . ',' . line('$') . 'move ' . (hash_start - 1)
     endif
