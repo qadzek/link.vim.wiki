@@ -19,29 +19,31 @@ command! -buffer -range=% LinkConvertRange
 
 " needs to be :sourced only once per session.
 silent! function PutLinksBeforeComments()
-    mark `
-    normal! gg
+    " Save the current cursor position
+    let save_cursor = getpos(".")
+    call cursor(1, 1)
+
     let hash_start = search('^#', 'nW')
     if hash_start == 0 ||
                 \ getline(hash_start) ==? '\V' . escape(b:md_link_heading, '\')
+        " Restore the cursor position before exiting if no signature is found
+        call setpos('.', save_cursor)
         return
     endif
 
     let links_start = search('\V' . escape(b:md_link_heading, '\'), 'nW')
     if links_start == 0
+        " Restore the cursor position before exiting if no signature is found
+        call setpos('.', save_cursor)
         return
     endif
 
     let move_start = links_start
-    call append(line('$'), '')
     let move_end = line('$')
 
-    keepjumps execute move_start . ',' . move_end . 'move ' . (hash_start - 1)
-    normal! g``
-
-    let l:last_non_blank_line = prevnonblank(line('$'))
-    if l:last_non_blank_line < line('$')
-        execute (l:last_non_blank_line + 1) . ',$delete'
+    if dash_start < links_start
+        keepjumps call append(line('$'), '')
+        keepjumps execute links_start . ',' . line('$') . 'move ' . (hash_start - 1)
     endif
 endfunction
 
