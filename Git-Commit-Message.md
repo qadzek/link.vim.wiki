@@ -9,13 +9,15 @@ endif
 if exists(':MdLinkConvertAll') != 2 | finish | endif
 
 let b:md_link_heading = 'Links:'
+let b:md_link_heading_before = '^#'
+let s:body_range = '1,/' . b:md_link_heading_before.'\|\V\^'.escape(b:md_link_heading,'\') . '\$/-1'
 
 command! -buffer -range=% -bar TagLinks silent keepjumps keeppatterns <line1>,<line2>substitute#\v%(\[[^\]]+\]\(\s*)@<!\zs<https?://(%([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})\S+#[\1](\0)#giep
 command! -buffer -range=% LinkConvertRange
             \ <line1>,<line2>TagLinks |
             \ exe '<line1>,<line2>MdLinkConvertRange' |
             \ call PutLinksBeforeComments()
-" autocmd BufWrite <buffer> 1,/^#/LinkConvertRange
+autocmd BufWrite <buffer> exe s:body_range..'LinkConvertRange'
 
 " needs to be :sourced only once per session.
 silent! function PutLinksBeforeComments()
