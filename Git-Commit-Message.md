@@ -9,7 +9,7 @@ endif
 if exists(':MdLinkProcessConvert') != 2 | finish | endif
 
 let b:md_link_heading = 'Links:'
-let b:md_link_heading_before = '^# Please enter the commit message'
+let b:md_link_heading_before = '^#'
 let s:body_range = '1,/' . b:md_link_heading_before.'\|\V\^'.escape(b:md_link_heading,'\') . '\$/-1'
 
 command! -buffer -range=% LinkProcessConvert
