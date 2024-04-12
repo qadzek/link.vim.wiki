@@ -6,18 +6,16 @@ if !empty(findfile('ftplugin/markdown/vim-md-link.vim', &rtp))
     runtime ftplugin/markdown/vim-md-link.vim
 endif
 
-if exists(':MdLinkConvertAll') != 2 | finish | endif
+if exists(':MdLinkProcessConvert') != 2 | finish | endif
 
 let b:md_link_heading = 'Links:'
 let b:md_link_heading_before = '^#'
 let s:body_range = '1,/' . b:md_link_heading_before.'\|\V\^'.escape(b:md_link_heading,'\') . '\$/-1'
 
-command! -buffer -range=% -bar TagLinks silent keepjumps keeppatterns <line1>,<line2>substitute#\v%(\[[^\]]+\]\(\s*)@<!\zs<https?://(%([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})\S+#[\1](\0)#giep
-command! -buffer -range=% LinkConvertRange
-            \ <line1>,<line2>TagLinks |
-            \ exe '<line1>,<line2>MdLinkConvertRange' |
+command! -buffer -range=% LinkProcessConvert
+            \ exe '<line1>,<line2>MdLinkProcessConvert' |
             \ call PutLinksBeforeComments()
-autocmd BufWrite <buffer> exe s:body_range..'LinkConvertRange'
+autocmd BufWrite <buffer> silent! exe s:body_range..'LinkProcessConvert'
 
 " needs to be :sourced only once per session.
 silent! function PutLinksBeforeComments()
@@ -54,7 +52,7 @@ if exists(':Alias') != 2 || exists('b:gitcommit_aliases')
 endif
 let b:gitcommit_aliases = 1
 
-Alias -buffer -range lcr LinkConvertRange
+Alias -buffer -range lpc LinkProcessConvert
 Alias -buffer        lo  MdLinkOpen
 Alias -buffer        lp  MdLinkPeek
 Alias -buffer        lj  MdLinkJump
