@@ -9,13 +9,11 @@ endif
 if exists(':MdLinkProcessConvert') != 2 | finish | endif
 
 let b:md_link_heading = 'Links:'
-let b:md_link_heading_before = '^#'
+let b:md_link_heading_before = '^# ------------------------ >8 ------------------------$'
+let b:md_link_skip_line = '\V\^'..substitute(escape(&commentstring,'\'),'%s','\\.\\*', 'g')..'\$'
 let s:body_range = '1,/' . b:md_link_heading_before.'\|\V\^'.escape(b:md_link_heading,'\') . '\$/-1'
 
-command! -buffer -range=% LinkProcessConvert
-            \ exe '<line1>,<line2>MdLinkProcessConvert' |
-            \ call PutLinksBeforeComments()
-autocmd BufWrite <buffer> silent! exe s:body_range..'LinkProcessConvert'
+autocmd BufWrite <buffer> silent! exe s:body_range..'MdLinkProcessConvert'
 
 " needs to be :sourced only once per session.
 silent! function PutLinksBeforeComments()
