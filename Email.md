@@ -24,5 +24,5 @@ Alias -buffer -range lc  MdLinkConvertRange
 Alias -buffer        lo  MdLinkOpen
 Alias -buffer        lp  MdLinkPeek
 Alias -buffer        lj  MdLinkJump
-Alias -buffer        ld  MdLinkDelete
+Alias -buffer        lf  MdLinkReformat
 ```
