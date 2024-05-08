@@ -1,4 +1,4 @@
-Welcome to the `link.vim` wiki!
+Welcome to the `link.vim` Wiki!
 
 This is the place to share your configuration.
 
