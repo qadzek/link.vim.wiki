@@ -1,8 +1,8 @@
-Welcome to the vim-md-link wiki!
+Welcome to the `link.vim` wiki!
 
-If you created an extension that makes it possible to use this plugin outside of Markdown buffers, feel free to share it here.
+This is the place to share your configuration.
 
-These extensions are currently available:
+Snippets provided by users:
 
 - [Email](Email) by [Konfekt](https://github.com/Konfekt)
 - [Git Commit Message](Git-Commit-Message) by [Konfekt](https://github.com/Konfekt)
